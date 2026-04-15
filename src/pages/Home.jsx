@@ -1,20 +1,14 @@
 import React from 'react';
+import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 
-const trendingProducts = [
-  { id: 1, name: 'Air Jordan 1 Retro High', brand: 'NIKE', price: 12000, category: 'Hype' },
-  { id: 2, name: 'Yeezy Boost 350 V2', brand: 'ADIDAS', price: 9500, category: 'Runner' },
-  { id: 3, name: 'Dunk Low Panda', brand: 'NIKE', price: 8000, category: 'Classic' },
-];
-
-const mainDrop = [
-  { id: 4, name: 'New Balance 550', brand: 'NB', price: 10500 },
-  { id: 5, name: 'Air Max 95 OG', brand: 'NIKE', price: 11000 },
-  { id: 6, name: 'Vans Old Skool', brand: 'VANS', price: 4500 },
-  { id: 7, name: 'Forum Low', brand: 'ADIDAS', price: 7500 },
-];
-
 export default function Home() {
+  const { inventory } = useStore();
+
+  // Simple logic to split inventory into "Trending" (first 3) and "Main Drop" (rest)
+  const trendingProducts = inventory.slice(0, 3);
+  const mainDrop = inventory.slice(3);
+
   return (
     <div className="pb-24 pt-6 px-4 space-y-10 min-h-screen">
       {/* Header */}
@@ -28,17 +22,19 @@ export default function Home() {
       </header>
 
       {/* Trending Horizontal Scroll */}
-      <section>
-        <div className="flex justify-between items-end mb-4">
-          <h2 className="font-display text-2xl text-white">Trending Now</h2>
-          <span className="text-[#FF4D00] text-xs font-bold uppercase tracking-wider font-sans">View All</span>
-        </div>
-        <div className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4">
-          {trendingProducts.map(product => (
-            <ProductCard key={product.id} product={product} layout="horizontal" />
-          ))}
-        </div>
-      </section>
+      {trendingProducts.length > 0 && (
+        <section>
+          <div className="flex justify-between items-end mb-4">
+            <h2 className="font-display text-2xl text-white">Trending Now</h2>
+            <span className="text-[#FF4D00] text-xs font-bold uppercase tracking-wider font-sans">View All</span>
+          </div>
+          <div className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4">
+            {trendingProducts.map(product => (
+              <ProductCard key={product.id} product={product} layout="horizontal" />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Main Drop Vertical Grid */}
       <section>
@@ -50,6 +46,11 @@ export default function Home() {
           {mainDrop.map(product => (
             <ProductCard key={product.id} product={product} layout="vertical" />
           ))}
+          {mainDrop.length === 0 && trendingProducts.length === 0 && (
+            <div className="text-center py-10 text-white/30 border border-dashed border-white/10 rounded-xl text-sm font-sans">
+              No sneakers in stock. Add items via Admin panel.
+            </div>
+          )}
         </div>
       </section>
     </div>

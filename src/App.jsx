@@ -8,6 +8,7 @@ import CheckoutOverlay from './components/CheckoutOverlay';
 import Home from './pages/Home';
 import Orders from './pages/Orders';
 import Admin from './pages/Admin';
+import Catalog from './pages/Catalog';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <div className="bg-[#050505] min-h-screen font-sans text-white max-w-md mx-auto relative shadow-2xl overflow-x-hidden">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/catalog" element={<Catalog />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/admin-walkera" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" replace />} />
